@@ -1,11 +1,11 @@
+import DemoHeightChangeModal from '@/module/modal/DemoHeightChangeModal';
 import {
   BottomSheetBackdrop,
   BottomSheetBackdropProps,
   BottomSheetModal,
-  BottomSheetView,
 } from '@gorhom/bottom-sheet';
 import { useCallback, useRef } from 'react';
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { Button, StyleSheet, View } from 'react-native';
 
 const styles = StyleSheet.create({
   container: {
@@ -14,17 +14,29 @@ const styles = StyleSheet.create({
     // alignItems: 'center',
   },
   bottomSheetModal: {
-    flex: 1,
+    // flex: 1,
     // backgroundColor: 'red',
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
   },
   contentContainer: {
-    backgroundColor: '#fff8fb',
+    // backgroundColor: '#fff8fb',
+    // backgroundColor: 'red',
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
+  modalContainer: {
+    backgroundColor: 'blue',
+  },
   backdrop: {
-    backgroundColor: 'red',
+    // backgroundColor: 'red',
+  },
+  handle: {
+    height: 20,
+    // backgroundColor: 'green',
+    // borderTopLeftRadius: 16,
+    // borderTopRightRadius: 16,
   },
 });
 
@@ -56,6 +68,10 @@ export default function Index() {
     );
   }, []);
 
+  const renderHandle = useCallback(() => {
+    return <View style={styles.handle} />;
+  }, []);
+
   return (
     <>
       <View style={styles.container}>
@@ -64,20 +80,11 @@ export default function Index() {
         <BottomSheetModal
           ref={bottomSheetModalRef}
           backdropComponent={renderBackdrop}
-          handleComponent={undefined}
-          containerComponent={undefined}
+          handleComponent={renderHandle}
+          // containerComponent={renderModalContainer}
           style={styles.bottomSheetModal}
         >
-          <View style={styles.backdrop} />
-          <BottomSheetView style={styles.contentContainer}>
-            <View
-              style={{
-                height: 600,
-              }}
-            >
-              <Text>Hello</Text>
-            </View>
-          </BottomSheetView>
+          <DemoHeightChangeModal />
         </BottomSheetModal>
       </View>
     </>
